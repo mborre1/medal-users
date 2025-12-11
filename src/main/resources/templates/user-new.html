@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo usuario</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; }
+        input[type="text"], input[type="email"] {
+            width: 300px;
+            padding: 4px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 6px 12px;
+        }
+        a.button {
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #6c757d;
+            color: white;
+            font-size: 12px;
+        }
+        a.button:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/ui/users" class="button">&larr; Volver a usuarios</a>
+
+<h1>Nuevo usuario</h1>
+
+<form action="/ui/users" method="post">
+    <label>
+        Nombre completo:
+        <input type="text" name="nombre" required/>
+    </label>
+
+    <label>
+        Email:
+        <input type="email" name="email" required/>
+    </label>
+
+    <label>
+        DocID (DNI / identificador):
+        <input type="text" name="docId" required/>
+    </label>
+
+    <button type="submit">Crear usuario</button>
+</form>
+
+</body>
+</html>

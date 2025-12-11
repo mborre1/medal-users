@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios - Dashboard Medal</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 20px; }
+        h1 { margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; font-size: 14px; }
+        th { background: #f4f4f4; text-align: left; }
+        tr:hover { background: #fafafa; }
+        .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+        .badge-green { background: #d4edda; color: #155724; }
+        .badge-gray { background: #e2e3e5; color: #383d41; }
+        a.button { text-decoration: none; padding: 4px 8px; border-radius: 4px; background: #007bff; color: white; font-size: 12px; }
+        a.button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<h1>Usuarios</h1>
+<p>Panel de gestión de usuarios y servicios del laboratorio.</p>
+<a href="/ui/users/new" class="button">+ Nuevo usuario</a>
+<br><br>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Servicios activos</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}">1</td>
+        <td th:text="${u.nombre}">Nombre</td>
+        <td th:text="${u.email}">email@ejemplo.com</td>
+        <td>
+            <span th:if="${u.serviciosActivos > 0}"
+                  class="badge badge-green"
+                  th:text="${u.serviciosActivos + ' activos'}">2 activos</span>
+            <span th:if="${u.serviciosActivos == 0}"
+                  class="badge badge-gray">0 activos</span>
+        </td>
+        <td>
+            <a th:href="@{'/ui/users/' + ${u.id}}" class="button">Ver detalle</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

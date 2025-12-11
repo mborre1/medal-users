@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:./tfg.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+    open-in-view: false
+
+  main:
+    banner-mode: console
+
+  ldap:
+    # Usamos LDAP simple por 389 (sin TLS de momento) para simplificar las pruebas
+    urls: "ldap://medal.ctb.upm.es:389"
+    base: "dc=medal,dc=ctb,dc=upm,dc=es"
+    username: "cn=admin,dc=medal,dc=ctb,dc=upm,dc=es"
+    password: "<AQUÍ_LA_CONTRASEÑA_DE_CN=ADMIN>"   # NO la subas a ningún repo :)
+
+server:
+  port: 8080
+
+# Propiedades propias de tu app para el conector LDAP de aprovisionamiento
+ldap:
+  url: "ldap://medal.ctb.upm.es:389"
+  base: "dc=medal,dc=ctb,dc=upm,dc=es"
+  bindDn: "cn=admin,dc=medal,dc=ctb,dc=upm,dc=es"
+  bindPassword: "<LA_MISMA_CONTRASEÑA_QUE_ARRIBA>"
+  usersOu: "ou=Gitlab"
+  loginAttr: "uid"
+  defaultGidNumber: "500"
+  defaultShell: "/bin/bash"
+  homeBase: "/home/users"
+  hash: "md5"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: medal-users
+    description: Plataforma TFG - backend
+
+gitlab:
+  base-url: "https://medal.ctb.upm.es/gitlab"   # o la URL real de vuestro GitLab
+  token: "<PERSONAL_ACCESS_TOKEN>"              # cuando tengas uno
+  default-namespace: "medal"                   # grupo/proyecto por defecto si aplica
